@@ -20,10 +20,10 @@ This command is useful as some users extract JDK manually into `/Users/` instead
 
 ---
 
-## **Step 2: [Download JDK 24](https://jdk.java.net/)**
+## **Step 2: [[Download JDK 24](https://jdk.java.net/)](https://jdk.java.net/)**
 Go to the official OpenJDK website:
 
-🔗 [[Download JDK 24](https://jdk.java.net/)](https://jdk.java.net/)
+🔗 [[[Download JDK 24](https://jdk.java.net/)](https://jdk.java.net/)](https://jdk.java.net/)
 
 Download the **macOS x64 tar.gz** file. It will be saved in the `Downloads` folder by default.
 
@@ -110,9 +110,9 @@ nano ~/.zshrc
 **Add these lines at the end:**
 
 ```bash
-alias use_java17='export JAVA_HOME=$(/usr/libexec/java_home -v 17); echo "Switched to Java 17: $JAVA_HOME"'
-alias use_java21='export JAVA_HOME=$(/usr/libexec/java_home -v 21); echo "Switched to Java 21: $JAVA_HOME"'
-alias use_java24='export JAVA_HOME=$(/usr/libexec/java_home -v 24); echo "Switched to Java 24: $JAVA_HOME"'
+alias set_java17='export JAVA_HOME=$(/usr/libexec/java_home -v 17); export PATH=$JAVA_HOME/bin:$PATH; echo "Switched to Java 17: $JAVA_HOME"'
+alias set_java21='export JAVA_HOME=$(/usr/libexec/java_home -v 21); export PATH=$JAVA_HOME/bin:$PATH; echo "Switched to Java 21: $JAVA_HOME"'
+alias set_java24='export JAVA_HOME=$(/usr/libexec/java_home -v 24); export PATH=$JAVA_HOME/bin:$PATH; echo "Switched to Java 24: $JAVA_HOME"'
 ```
 
 Save and exit (**Ctrl + X → Y → Enter**).
@@ -128,15 +128,15 @@ source ~/.zshrc
 ## **Step 6: Switching Between JDK Versions**
 - **Switch to JDK 17:**
   ```bash
-  use_java17
+  set_java17
   ```
 - **Switch to JDK 21:**
   ```bash
-  use_java21
+  set_java21
   ```
 - **Switch to JDK 24:**
   ```bash
-  use_java24
+  set_java24
   ```
 
 Verify the version:
@@ -148,7 +148,7 @@ java -version
 ---
 
 ## ✅ **Final Setup Summary**
-✔ **JDK 24 downloaded from [[[jdk.java.net](https://jdk.java.net/)](https://jdk.java.net/)](https://jdk.java.net/)**  
+✔ **JDK 24 downloaded from [[[[jdk.java.net](https://jdk.java.net/)]([https://jdk.java.net/)](](https://jdk.java.net/)%5D()https://jdk.java.net/)](https://jdk.java.net/)**  
 ✔ **JDK 24 installed from tar.gz**  
 ✔ **JDK 24 set as default**  
 ✔ **One-command switch between JDK 17, JDK 21 & JDK 24 using `java_home`**  
