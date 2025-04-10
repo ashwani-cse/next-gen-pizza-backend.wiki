@@ -1,5 +1,3 @@
-# 🍕 Menu API – Low-Level Design (LLD)
-
 ## 📌 Overview
 
 This document outlines the **Low-Level Design (LLD)** for the **Menu API**, which powers a cloud-native, real-time, and scalable pizza ordering platform. The API is optimized for:
