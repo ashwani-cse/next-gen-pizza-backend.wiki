@@ -1,5 +1,3 @@
-# 🍕 Scalable Menu API Backend Design
-
 ## 📌 Overview
 
 This document explains the backend design for a **Pizza Menu API** system that is:
