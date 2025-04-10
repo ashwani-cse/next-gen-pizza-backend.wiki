@@ -188,4 +188,7 @@ DELETE /menu/{id}
 | Analytics + Reports          | PostgreSQL + BigQuery (future)  |
 | Scalable cloud infra         | Cloud Run + GCP-native services |
 
+![ChatGPT Image Apr 10, 2025, 07_02_50 PM](https://github.com/user-attachments/assets/cab1ecce-f3fe-4194-a2e1-9734db7fee87)
+
+
 📌 **This hybrid design balances flexibility, performance, and future scalability.**
