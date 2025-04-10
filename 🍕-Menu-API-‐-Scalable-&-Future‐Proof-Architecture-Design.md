@@ -147,4 +147,5 @@ GET /menu/{id}
 
 ---
 
+
 This design gives the best of both worlds: speed + structure, flexibility + future-readiness.
