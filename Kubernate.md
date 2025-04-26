@@ -239,4 +239,6 @@ Example:</p>
 </li>
 </ul>
 <hr data-start="1578" data-end="1581" class="">
-<h2 data-start="1583" data-end="1603" class="">6</h2>
+<h2 data-start="1583" data-end="1603" class="">6. Visual Diagram</h2>
+![image](https://github.com/user-attachments/assets/2eddd5e6-11a6-4284-9e53-b11e10f59c14)
+
