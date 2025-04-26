@@ -155,3 +155,88 @@ Example:</p>
 </ul>
 <p data-start="2867" data-end="2935" class="">💡 <em data-start="2870" data-end="2935">"Kubernetes = Army General managing all soldiers (containers)."</em></p>
 <hr data-start="2937" data-end="2940" class="">
+<h1 data-start="66" data-end="112" class="">🚀 Kubernetes (K8s) Structure — Step-by-Step</h1>
+<hr data-start="114" data-end="117" class="">
+<h2 data-start="119" data-end="144" class="">1. First, Big Picture:</h2>
+<p data-start="146" data-end="210" class="">👉 Kubernetes = <strong data-start="162" data-end="173">Manages</strong> your containers across many servers.</p>
+<p data-start="212" data-end="244" class=""><strong data-start="212" data-end="244">It uses a special structure:</strong></p>
+<pre class="overflow-visible!" data-start="246" data-end="289"><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!"><span><span><span class="hljs-attribute">Cluster</span></span><span> → Nodes → Pods → Containers
+</span></span></code></div></div></pre>
+<ul data-start="291" data-end="426">
+<li data-start="291" data-end="316" class="">
+<p data-start="293" data-end="316" class="">Cluster = Whole system.</p>
+</li>
+<li data-start="317" data-end="352" class="">
+<p data-start="319" data-end="352" class="">Node = A single machine (server).</p>
+</li>
+<li data-start="353" data-end="389" class="">
+<p data-start="355" data-end="389" class="">Pod = Smallest unit in Kubernetes.</p>
+</li>
+<li data-start="390" data-end="426" class="">
+<p data-start="392" data-end="426" class="">Container = Your app (inside Pod).</p>
+</li>
+</ul>
+<hr data-start="428" data-end="431" class="">
+<h2 data-start="433" data-end="457" class="">2. What is a Cluster?</h2>
+<p data-start="459" data-end="521" class="">👉 <strong data-start="462" data-end="473">Cluster</strong> = Group of machines (servers) working together.</p>
+<p data-start="523" data-end="537" class="">In Kubernetes:</p>
+<ul data-start="539" data-end="637">
+<li data-start="539" data-end="598" class="">
+<p data-start="541" data-end="598" class="">One machine is called <strong data-start="563" data-end="578">Master Node</strong> (or Control Plane).</p>
+</li>
+<li data-start="599" data-end="637" class="">
+<p data-start="601" data-end="637" class="">Other machines are <strong data-start="620" data-end="636">Worker Nodes</strong>.</p>
+</li>
+</ul>
+<p data-start="639" data-end="680" class=""><strong data-start="639" data-end="680">Cluster = Master Node + Worker Nodes.</strong></p>
+<h2 data-start="687" data-end="708" class="">3. What is a Node?</h2>
+<p data-start="710" data-end="797" class="">👉 <strong data-start="713" data-end="721">Node</strong> = A <strong data-start="726" data-end="744">single machine</strong> (physical or virtual) inside the Kubernetes cluster.</p>
+<p data-start="799" data-end="818" class="">Two types of nodes:</p>
+
+| Node Type                  | Purpose                                |
+|----------------------------|----------------------------------------|
+| Master Node (Control Plane) | Controls the whole cluster.           |
+| Worker Node                 | Runs your actual apps (containers).    |
+
+<p data-start="985" data-end="1041" class="">💡 <em data-start="988" data-end="1041">Think of Master as Manager and Workers as Laborers.</em></p>
+<hr data-start="1043" data-end="1046" class="">
+<h2 data-start="1048" data-end="1068" class="">4. What is a Pod?</h2>
+<p data-start="1070" data-end="1116" class="">👉 <strong data-start="1073" data-end="1080">Pod</strong> = Smallest unit Kubernetes manages.</p>
+<ul data-start="1118" data-end="1242">
+<li data-start="1118" data-end="1174" class="">
+<p data-start="1120" data-end="1174" class="">A <strong data-start="1122" data-end="1129">Pod</strong> = 1 or more <strong data-start="1142" data-end="1156">Containers</strong> bundled together.</p>
+</li>
+<li data-start="1175" data-end="1242" class="">
+<p data-start="1177" data-end="1188" class="">Pod shares:</p>
+<ul data-start="1191" data-end="1242">
+<li data-start="1191" data-end="1208" class="">
+<p data-start="1193" data-end="1208" class="">Same IP Address</p>
+</li>
+<li data-start="1211" data-end="1225" class="">
+<p data-start="1213" data-end="1225" class="">Same Storage</p>
+</li>
+<li data-start="1228" data-end="1242" class="">
+<p data-start="1230" data-end="1242" class="">Same Network</p>
+</li>
+</ul>
+</li>
+</ul>
+<p data-start="1244" data-end="1294" class=""><strong data-start="1244" data-end="1276">Usually: 1 Pod = 1 Container</strong> (but not always).</p>
+<p data-start="1296" data-end="1345" class="">💡 <em data-start="1299" data-end="1345">Pod = Room where your app (container) lives.</em></p>
+<hr data-start="1347" data-end="1350" class="">
+<h2 data-start="1352" data-end="1402" class="">5. What is a Container (in Kubernetes context)?</h2>
+<p data-start="1404" data-end="1464" class="">👉 Container = Your actual application running inside a Pod.</p>
+<p data-start="1466" data-end="1475" class="">Examples:</p>
+<ul data-start="1476" data-end="1576">
+<li data-start="1476" data-end="1506" class="">
+<p data-start="1478" data-end="1506" class="">Nginx container (web server)</p>
+</li>
+<li data-start="1507" data-end="1541" class="">
+<p data-start="1509" data-end="1541" class="">Redis container (database cache)</p>
+</li>
+<li data-start="1542" data-end="1576" class="">
+<p data-start="1544" data-end="1576" class="">Spring Boot container (Java app)</p>
+</li>
+</ul>
+<hr data-start="1578" data-end="1581" class="">
+<h2 data-start="1583" data-end="1603" class="">6</h2>
