@@ -275,6 +275,47 @@ Example:</p>
 | kubelet (on Worker Node)     | Talks to Master, runs Pods.       |
 | kube-proxy (on Worker Node)  | Manages network traffic to Pods.  |
 <hr data-start="2974" data-end="2977" class="">
+<h1 data-start="2298" data-end="2328" class="">🔥 Quick Real-World Example:</h1>
+<p data-start="2330" data-end="2388" class=""><strong data-start="2330" data-end="2388">Imagine you are running an online store (Amazon-like):</strong></p>
+<ul data-start="2390" data-end="2582">
+<li data-start="2390" data-end="2411" class="">
+<p data-start="2392" data-end="2411" class="">5 Servers = Cluster</p>
+</li>
+<li data-start="2412" data-end="2451" class="">
+<p data-start="2414" data-end="2451" class="">1 Server (Master) manages the others.</p>
+</li>
+<li data-start="2452" data-end="2582" class="">
+<p data-start="2454" data-end="2484" class="">Other 4 Servers (Workers) run:</p>
+<ul data-start="2487" data-end="2582">
+<li data-start="2487" data-end="2507" class="">
+<p data-start="2489" data-end="2507" class="">Pod 1: Website app</p>
+</li>
+<li data-start="2510" data-end="2530" class="">
+<p data-start="2512" data-end="2530" class="">Pod 2: Payment app</p>
+</li>
+<li data-start="2533" data-end="2558" class="">
+<p data-start="2535" data-end="2558" class="">Pod 3: Notification app</p>
+</li>
+<li data-start="2561" data-end="2582" class="">
+<p data-start="2563" data-end="2582" class="">Pod 4: Database app</p>
+</li>
+</ul>
+</li>
+</ul>
+<p data-start="2584" data-end="2595" class="">Kubernetes:</p>
+<ul data-start="2596" data-end="2767">
+<li data-start="2596" data-end="2654" class="">
+<p data-start="2598" data-end="2654" class="">Will keep your store running even if 1 server goes down.</p>
+</li>
+<li data-start="2655" data-end="2725" class="">
+<p data-start="2657" data-end="2725" class="">Will add more Pods automatically if too many people visit your site.</p>
+</li>
+<li data-start="2726" data-end="2767" class="">
+<p data-start="2728" data-end="2767" class="">Will upgrade your app without downtime.</p>
+</li>
+</ul>
+<hr data-start="2769" data-end="2772" class="">
+
 <h1 data-start="2979" data-end="3015" class="">🌟 Up to here, you now understand:</h1>
 <ul data-start="3017" data-end="3111">
 <li data-start="3017" data-end="3037" class="">
@@ -285,3 +326,4 @@ Example:</p>
 </li>
 <li data-start="3054" data-end="3111" class="">
 <p data-start="3056" data-end="3111" class="">Basic architecture: Cluster → Nodes → Pods → Containers</p></li></ul>
+<hr data-start="2293" data-end="2296" class="">
