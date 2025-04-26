@@ -240,5 +240,48 @@ Example:</p>
 </ul>
 <hr data-start="1578" data-end="1581" class="">
 <h2 data-start="1583" data-end="1603" class="">6. Visual Diagram</h2>
-![image](https://github.com/user-attachments/assets/2eddd5e6-11a6-4284-9e53-b11e10f59c14)
+<ul>
+  <li>Cluster
+    <ul>
+      <li>Master Node
+        <ul>
+          <li>Controls everything</li>
+        </ul>
+      </li>
+      <li>Worker Node 1
+        <ul>
+          <li>Pod 1 -> Container (App)</li>
+          <li>Pod 2 -> Container (App)</li>
+        </ul>
+      </li>
+      <li>Worker Node 2
+        <ul>
+          <li>Pod 3 -> Container (App)</li>
+          <li>Pod 4 -> Container (App)</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+<h2 data-start="1855" data-end="1889" class="">7. Internal Components (Simple)</h2>
 
+
+| Component                  | Role                              |
+|-----------------------------|-----------------------------------|
+| kube-apiserver              | Brain: Accepts commands.          |
+| kube-scheduler              | Decides where to run pods.        |
+| kube-controller-manager     | Watches and fixes problems.       |
+| etcd                        | Database: Saves cluster state.    |
+| kubelet (on Worker Node)     | Talks to Master, runs Pods.       |
+| kube-proxy (on Worker Node)  | Manages network traffic to Pods.  |
+<hr data-start="2974" data-end="2977" class="">
+<h1 data-start="2979" data-end="3015" class="">🌟 Up to here, you now understand:</h1>
+<ul data-start="3017" data-end="3111">
+<li data-start="3017" data-end="3037" class="">
+<p data-start="3019" data-end="3037" class="">What is Kubernetes</p>
+</li>
+<li data-start="3038" data-end="3053" class="">
+<p data-start="3040" data-end="3053" class="">Why it exists</p>
+</li>
+<li data-start="3054" data-end="3111" class="">
+<p data-start="3056" data-end="3111" class="">Basic architecture: Cluster → Nodes → Pods → Containers</p></li></ul>
