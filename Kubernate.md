@@ -324,3 +324,6 @@ Example:</p>
 <li data-start="3054" data-end="3111" class="">
 <p data-start="3056" data-end="3111" class="">Basic architecture: Cluster → Nodes → Pods → Containers</p></li></ul>
 <hr data-start="2293" data-end="2296" class="">
+
+![architecture_kube](https://www.opsramp.com/wp-content/uploads/2022/07/Kubernetes-Architecture.png)
+
