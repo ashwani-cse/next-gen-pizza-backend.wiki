@@ -262,17 +262,6 @@ Example:</p>
     </ul>
   </li>
 </ul>
-<h2 data-start="1855" data-end="1889" class="">7. Internal Components (Simple)</h2>
-
-
-| Component                  | Role                              |
-|-----------------------------|-----------------------------------|
-| kube-apiserver              | Brain: Accepts commands.          |
-| kube-scheduler              | Decides where to run pods.        |
-| kube-controller-manager     | Watches and fixes problems.       |
-| etcd                        | Database: Saves cluster state.    |
-| kubelet (on Worker Node)     | Talks to Master, runs Pods.       |
-| kube-proxy (on Worker Node)  | Manages network traffic to Pods.  |
 <h1 data-start="2298" data-end="2328" class="">🔥 Quick Real-World Example:</h1>
 <p data-start="2330" data-end="2388" class=""><strong data-start="2330" data-end="2388">Imagine you are running an online store (Amazon-like):</strong></p>
 <ul data-start="2390" data-end="2582">
@@ -327,3 +316,26 @@ Example:</p>
 
 ![architecture_kube](https://www.opsramp.com/wp-content/uploads/2022/07/Kubernetes-Architecture.png)
 
+<h4 data-start="1855" data-end="1889" class="">Component workings</h4>
+
+
+| Component                  | Role                              |
+|-----------------------------|-----------------------------------|
+| kube-apiserver              | Brain: Accepts commands.          |
+| kube-scheduler              | Decides where to run pods.        |
+| kube-controller-manager     | Watches and fixes problems.       |
+| etcd                        | Database: Saves cluster state.    |
+| kubelet (on Worker Node)     | Talks to Master, runs Pods.       |
+| kube-proxy (on Worker Node)  | Manages network traffic to Pods.  |
+
+### Overall Flow
+
+1. The user initiates an action using the `kubectl` command.
+2. The request is sent to the `kube-apiserver`, which serves as the front-end for the Kubernetes control plane.
+3. The `kube-apiserver` checks the request and may interact with `etcd` to retrieve or store cluster state information, if necessary.
+4. The request is forwarded to either:
+   - `kube-scheduler` (for scheduling Pods) or
+   - `kube-controller-manager` (for managing replica sets or other cluster tasks).
+5. The `kube-scheduler` determines the most appropriate worker node and schedules the Pod to run on that node.
+6. The `kubelet` on the worker node ensures the Pod and its containers are running and healthy as per the specification.
+7. `kube-proxy` manages network rules to ensure proper communication between Pods and external services.
