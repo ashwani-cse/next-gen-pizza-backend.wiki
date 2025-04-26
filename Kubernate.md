@@ -147,8 +147,6 @@ Example:</p>
 </li>
 </ul>
 <p data-start="2867" data-end="2935" class="">💡 <em data-start="2870" data-end="2935">"Kubernetes = Army General managing all soldiers (containers)."</em></p>
-<hr data-start="2937" data-end="2940" class="">
-![traditionflow](https://kubernetes.io/images/docs/Container_Evolution.svg)
 <h1 data-start="2942" data-end="2972" class="">🔥 SUMMARY: Flow of Learning</h1>
 
 
