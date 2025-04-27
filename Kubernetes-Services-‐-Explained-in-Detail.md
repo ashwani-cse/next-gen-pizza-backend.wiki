@@ -208,7 +208,7 @@ spec:
       protocol: TCP    # Protocol to be used for communication (TCP is common)
   type: NodePort       # Ensures the service is exposed to the external world
   sessionAffinity: None # Session affinity ensures that a request from a client always goes to the same Pod, but it's typically not needed for most backend services
-
+```
 # LoadBalancer Service
 
 A **LoadBalancer** service type exposes the service externally using the cloud provider's load balancer. It provisions an external IP address that routes traffic to the Kubernetes service.
