@@ -209,4 +209,31 @@ spec:
   type: NodePort       # Ensures the service is exposed to the external world
   sessionAffinity: None # Session affinity ensures that a request from a client always goes to the same Pod, but it's typically not needed for most backend services
 
+# LoadBalancer Service
 
+A **LoadBalancer** service type exposes the service externally using the cloud provider's load balancer. It provisions an external IP address that routes traffic to the Kubernetes service.
+
+## 1. Key Points
+
+- Automatically provisions a cloud provider-specific external load balancer.
+- Assigns a public IP address to the service.
+- Routes external traffic to backend Pods through the load balancer.
+
+## 2. YAML Example
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-backend-service
+  labels:
+    app: my-backend
+spec:
+  selector:
+    app: my-backend
+  ports:
+    - port: 80        # Exposed port for external traffic
+      targetPort: 8080 # Pod's internal port where the app is running
+      protocol: TCP
+  type: LoadBalancer   # Exposes the service externally using a cloud load balancer
+  sessionAffinity: None
