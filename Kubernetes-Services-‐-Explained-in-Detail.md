@@ -154,8 +154,8 @@ backend_service_url = "http://my-backend-service.default.svc.cluster.local:80/ap
 ```
 
 # NodePort Service 
-- It is used to expose a service outside the Kubernetes cluster without needing an external load balancer. 
-- It exposes a service on a static port across all nodes in the cluster, allowing external traffic to access it via <NodeIP>:<NodePort>.
+- It exposes the service on a static port on every node in the cluster, making the service accessible from outside the cluster, allowing external traffic to access it via <NodeIP>:<NodePort>.
+- **Impact if a Node Goes Down:** Kubernetes will reschedule the pod on another available node (e.g., Node 1 or Node 2) to maintain the desired state or high availability.
 
 ## Accessing the Service
 
@@ -168,7 +168,7 @@ The service remains accessible even if one node is down, as it can still be reac
 
 ## 5. Port Range
 
-- Default NodePort range: `30000–32767`.
+- Kubernetes assigns a port (within the range 30000-32767 by default) on every Node to allow external access.
 - The range can be customized in Kubernetes configurations (e.g., using `--service-node-port-range` in the API server configuration).
 
 ## 6. Use Cases
