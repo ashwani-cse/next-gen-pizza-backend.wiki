@@ -78,7 +78,7 @@ In Kubernetes, a **Service** is an **abstract way to expose an application runni
 
 ---
 
-# ClusterIP Service:-
+# ClusterIP Service
 
 - **ClusterIP** is the **default** Kubernetes Service type.
 - It exposes a Service **internally** within the cluster.
@@ -151,5 +151,62 @@ If Service B is in the `frontend` namespace, access the service with:
 
 ```python
 backend_service_url = "http://my-backend-service.default.svc.cluster.local:80/api/data"
+```
+
+# NodePort Service 
+- It is used to expose a service outside the Kubernetes cluster without needing an external load balancer. 
+- It exposes a service on a static port across all nodes in the cluster, allowing external traffic to access it via <NodeIP>:<NodePort>.
+
+## Accessing the Service
+
+External clients can access the service via `<NodeIP>:<NodePort>`, where:
+
+- **NodeIP**: The IP address of any node in the Kubernetes cluster.
+- **NodePort**: A port assigned by Kubernetes or defined by the user.
+
+The service remains accessible even if one node is down, as it can still be reached through other nodes in the cluster.
+
+## 5. Port Range
+
+- Default NodePort range: `30000–32767`.
+- The range can be customized in Kubernetes configurations (e.g., using `--service-node-port-range` in the API server configuration).
+
+## 6. Use Cases
+
+- **Exposing Services**: Commonly used to expose services like web apps or databases to external clients.
+- **Cluster-Wide Access**: Ideal when you want to expose a service across all nodes without an external load balancer.
+- **Development and Testing**: Useful in development environments where direct access via node IP is sufficient and no external load balancer is required.
+
+## 7. Limitations
+
+- **Port Range Restriction**: NodePort can only use ports within the `30000-32767` range, which may not suit all services.
+- **No Load Balancing**: Does not balance traffic across multiple ports, which may result in uneven traffic distribution.
+- **Security Risks**: Exposing services on public IPs can pose a security risk since anyone can access the service if they know the IP and port.
+- **No Cross-Node Traffic Balancing**: Traffic isn't intelligently routed to multiple replicas of the service, potentially overloading nodes.
+
+## 8. Alternative Options
+
+- **LoadBalancer**: Use when your cloud provider supports it to automatically create an external load balancer that manages traffic.
+- **Ingress Controller**: Ideal for HTTP/HTTPS traffic, providing advanced routing, SSL termination, and external access via an Ingress resource.
+
+
+### Example YAML:
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-backend-service  # Service name accessible from inside and outside the cluster
+  labels:
+    app: my-backend  # Labels help organize and identify the service
+spec:
+  selector:
+    app: my-backend  # Select Pods with the matching label
+  ports:
+    - port: 80        # The port exposed by the service internally
+      targetPort: 8080 # The actual port inside the Pod where backend is running
+      nodePort: 30080  # The external port on each Node, accessible from outside
+      protocol: TCP    # Protocol to be used for communication (TCP is common)
+  type: NodePort       # Ensures the service is exposed to the external world
+  sessionAffinity: None # Session affinity ensures that a request from a client always goes to the same Pod, but it's typically not needed for most backend services
 
 
