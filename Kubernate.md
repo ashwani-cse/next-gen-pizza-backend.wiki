@@ -339,3 +339,151 @@ Example:</p>
 5. The `kube-scheduler` determines the most appropriate worker node and schedules the Pod to run on that node.
 6. The `kubelet` on the worker node ensures the Pod and its containers are running and healthy as per the specification.
 7. `kube-proxy` manages network rules to ensure proper communication between Pods and external services.
+
+
+# Master Node – Contains 4 Major Components
+
+## a. kube-apiserver
+
+🔹 **Role:**  
+**The Gatekeeper** – All operations on the cluster pass through it.
+
+🔹 **How it works:**
+- You send a request (e.g., `kubectl create deployment`).
+- API Server:
+  - **Validates** the request.
+  - **Authenticates** (Are you who you claim?)
+  - **Authorizes** (Are you allowed to do this?)
+  - **Updates etcd** (if needed).
+  - **Notifies Controllers** to take action.
+
+🔹 **Example:**
+```bash
+kubectl apply -f app.yaml
+```
+Flow: Request → **kube-apiserver** → **Validation** → **Stored in etcd** → **Controllers informed** → **Scheduler starts**.
+
+---
+
+## b. etcd
+
+🔹 **Role:**  
+**The Brain Database** – A super reliable key-value store for all cluster data.
+
+🔹 **How it works:**
+- Stores everything: Pods, Services, ConfigMaps, Nodes.
+- Uses **Raft algorithm** for consistency and leader election.
+- If etcd survives, **your cluster can be fully recovered**.
+
+🔹 **Example:**
+Create a Pod → Its details are **saved** inside etcd.
+
+---
+
+## c. kube-controller-manager
+
+🔹 **Role:**  
+**Maintains the Cluster's Health** – Ensures the actual state matches the desired state.
+
+🔹 **How it works:**
+- Continuously **watches** the API server.
+- If something is wrong, it **fixes** it automatically.
+
+🔹 **Key Controllers:**
+- **ReplicationController**: Maintain number of Pod copies.
+- **NodeController**: Monitor node health.
+- **DeploymentController**: Handle rolling updates, rollbacks.
+- **JobController**: Manage one-time/batch jobs.
+
+🔹 **Example:**
+A Pod crashes → **ReplicationController** detects → **Creates** a new Pod.
+
+---
+
+## d. kube-scheduler
+
+🔹 **Role:**  
+**The Pod Placement Expert** – Decides where new Pods should run.
+
+🔹 **How it works:**
+- Looks at:
+  - **CPU/Memory availability**
+  - **Node Labels**
+  - **Taints/Tolerations**
+  - **Affinity Rules**
+- Picks the best Worker Node.
+- Updates the Pod with the Node's name.
+
+🔹 **Example:**
+Pod needs 4GB RAM → **kube-scheduler** finds a node that fits!
+
+---
+
+# Worker Nodes – "Employees" Executing the Work
+
+## a. kubelet
+
+🔹 **Role:**  
+**The Pod Caretaker** – Talks to the API Server and manages Pods.
+
+🔹 **How it works:**
+- Receives tasks from API server.
+- Pulls necessary container images.
+- Starts and monitors containers inside Pods.
+- Reports health status.
+
+🔹 **Example:**
+A container crashes → **kubelet** restarts it automatically.
+
+---
+
+## b. kube-proxy
+
+🔹 **Role:**  
+**The Network Mastermind** – Manages networking on the node.
+
+🔹 **How it works:**
+- Sets up **iptables** or **IPVS** rules.
+- Routes:
+  - Pod-to-Pod
+  - Pod-to-Service
+  - External-to-Pod traffic
+- Handles load balancing internally.
+
+🔹 **Example:**
+Your web app is exposed via a Service → **kube-proxy** makes sure requests find the right Pod.
+
+---
+
+## c. Pods
+
+🔹 **Role:**  
+**Smallest Deployable Unit** – Runs one or more containers together.
+
+🔹 **How it works:**
+- **Shared IP** and **Storage** among containers.
+- Managed completely by Kubernetes.
+- **Ephemeral**: If a Pod dies, Kubernetes creates a new one (not resurrects the old).
+
+🔹 **Example:**
+Frontend + Backend container needing tight communication → **Same Pod**!
+
+---
+
+## d. Containers
+
+🔹 **Role:**  
+**The Real Applications** – Actual software running inside Pods.
+
+🔹 **How it works:**
+- Isolated using **cgroups** and **namespaces**.
+- Pulled from container registries (DockerHub, AWS ECR, etc.)
+- Managed by container runtime (Docker, containerd, etc.)
+
+🔹 **Example:**
+You can run manually:
+```bash
+docker run nginx
+```
+But in Kubernetes, containers run **inside Pods** automatically.
+
