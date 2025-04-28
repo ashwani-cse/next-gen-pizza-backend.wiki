@@ -241,3 +241,34 @@ spec:
 ## 3. Accessing the Service
 - After the service is created, Kubernetes provides an external IP.
 - You can access your service at http://<External-IP>:<Port>.
+
+## 🛑 Kubernete provided LoadBalancer is not fine-grained:
+
+- By default, Kubernetes LoadBalancer **only** creates a **basic setup**.
+- **Issues:**
+  - Health checks may hit wrong paths or ports (e.g., `/` instead of `/health`).
+  - No smart control over timeouts and connection draining.
+  - No protection from bad traffic or attacks.
+- **Result:**  
+  → Your app may behave **unstably** under real-world traffic.
+
+---
+
+## ✅ Why GKE (Google Cloud) Provides BackendConfig:
+
+- **BackendConfig** gives **fine control** over how the LoadBalancer works.
+- It **fixes the gaps** in default Kubernetes LoadBalancer behavior.
+
+---
+
+# 🛠️ What is BackendConfig?
+
+- A **special setting** in GKE that **customizes** the LoadBalancer for your app.
+- You can:
+  - **Health checks:** Customize paths, ports, and response timeouts.
+  - **Timeouts and connection draining:** Control how long to wait for responses, and ensure smooth shutdowns.
+  - **Cloud Armor integration:** Protect your service from malicious traffic with security policies.
+
+---
+
+
