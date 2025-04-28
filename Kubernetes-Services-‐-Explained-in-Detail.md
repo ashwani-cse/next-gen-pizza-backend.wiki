@@ -215,9 +215,9 @@ A **LoadBalancer** service type exposes the service externally using the cloud p
 
 ## 1. Key Points
 
-- Automatically provisions a cloud provider-specific external load balancer.
-- Assigns a public IP address to the service.
-- Routes external traffic to backend Pods through the load balancer.
+- LoadBalancer is a Kubernetes Service type that provisions an external Load Balancer (e.g., from AWS ELB, GCP Load Balancer, Azure LB) and exposes your Service to the internet.
+- It allows external clients to access the Service using a public IP (or DNS name).
+- Built-in integration with cloud provider's load balancing resources.
 
 ## 2. YAML Example
 
@@ -237,3 +237,7 @@ spec:
       protocol: TCP
   type: LoadBalancer   # Exposes the service externally using a cloud load balancer
   sessionAffinity: None
+```
+## 3. Accessing the Service
+- After the service is created, Kubernetes provides an external IP.
+- You can access your service at http://<External-IP>:<Port>.
