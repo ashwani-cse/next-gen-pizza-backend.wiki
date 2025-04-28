@@ -324,4 +324,34 @@ spec:
   type: LoadBalancer        # Expose service externally
 ```
 
+### 🛡️ Step 3 (Optional): Set Up Cloud Armor Security Policy
 
+To **secure your service** from potential threats,  
+you can use **Google Cloud Armor** to add **security policies**.  
+
+Cloud Armor protects against:
+- DDoS attacks
+- Bot traffic
+- IP-based filtering
+
+#### 📄 Example Cloud Armor Security Policy YAML:
+
+```yaml
+apiVersion: compute.googleapis.com/v1
+kind: SecurityPolicy
+metadata:
+  name: my-cloud-armor-security-policy
+spec:
+  description: "Security Policy for GKE Load Balancer"
+  rules:
+    - action: "allow"
+      match:
+        versionedExpr: "SRC_IPS_V1"
+        config:
+          srcIpRanges: ["192.168.1.0/24", "10.0.0.0/8"]  # Allowed IP ranges
+    - action: "deny"
+      match:
+        versionedExpr: "SRC_IPS_V1"
+        config:
+          srcIpRanges: ["0.0.0.0/0"]  #
+```
