@@ -353,5 +353,9 @@ spec:
       match:
         versionedExpr: "SRC_IPS_V1"
         config:
-          srcIpRanges: ["0.0.0.0/0"]  #
+          srcIpRanges: ["0.0.0.0/0"]  # Block everyone else
 ```
+#### Key Points:
+- **Multiple Entries:** You can list multiple IP ranges by separating them with commas or putting each range on a new line in the srcIpRanges list.
+- **CIDR Notation:** The IP ranges are provided in CIDR notation (e.g., 192.168.1.0/24 or 10.0.0.0/8), which specifies a block of IPs.
+- **Allow/Deny Rules:** The allow rule lists the trusted IP ranges, and the deny rule blocks all others (using 0.0.0.0/0 to block all incoming IPs that aren't explicitly allowed).
